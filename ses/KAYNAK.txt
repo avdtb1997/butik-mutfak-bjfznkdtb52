@@ -1,0 +1,11 @@
+Sesler CC0 kayıtlardan ve MIT lisanslı earshot kataloğundan kesilip karıştırıldı.
+- kes*, domates*, limon*: game-sound-effects 0.2.6 (npm), CC0 1.0; OpenGameArt ve Freesound/FSD50K kayıtları (chop_food, squish).
+- limonata: earshot spoon/stir + ice/cubes; game-sound-effects pour-1.
+- cirp, cizirti, fokurtu, ocak, firin, hazir, kasa, telefon, koy, kapi: earshot 1.0.0, Leon Lin, MIT (npm @storytype/sounds-earshot 1.6.1).
+
+earshot - MIT License - Copyright (c) Leon Lin (https://github.com/Leonxlnx/earshot)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: the above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+
+Ek sesler:
+- flas1-3, alkis, havla, zil, kadeh: earshot (MIT, yukarıdaki lisans). fren: game-sound-effects 0.2.6, CC0 1.0 (Freesound).
+Müzikler (muz/): FreePD.com, CC0 1.0. mutfak1 Village Tarantella (Kevin MacLeod), mutfak2 Le Baguette (Alexander Nakarada), mutfak3 Happy Whistling Ukulele, giydirme Funshine (Kevin MacLeod), podyum Funkeriffic (Kevin MacLeod).
