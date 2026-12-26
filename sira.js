@@ -1,7 +1,7 @@
 /* Para sıralaması: şifre yok, yalnız isim. Firebase'in ücretsiz planında durur (anonim giriş + Firestore, SDK'sız).
    Herkes yalnız kendi satırını yazar; kurallar site_ek/firestore.rules dosyasında. SIRA boşsa bölüm görünmez.
    Sıra, harcayınca düşmesin diye bugüne kadar kazanılan toplam paraya göredir (G.kaz). G.hes: { ad, u, rt, on } */
-const SIRA = { key: '', proje: '' };
+const SIRA = { key: 'AIzaSyAEEs4UySs4ZR1NquBgyHhFkE-NILSUIUQ', proje: 'butik-mutfak' };
 const siraVar = () => !!SIRA.key && location.href.startsWith(SITE); // yalnız oyunun kendi sitesinde
 if (G.kaz == null) { // eski kayıt: eldeki para + alınanların bedeli
   const kf = id => { for (const s in ITEMS) { const i = ITEMS[s].find(q => q.id === id); if (i) return i.price || 0; } return 0; };
