@@ -1,6 +1,6 @@
 /* Bebek Efsun: oturan bebek bedeni, bebeğe özel bölümler ve kıyafetler. Aynı 320x640 tuval; baş merkezi 160,316, ayaklar 590. */
 CHARS.efsun.bebek = 1; CHARS.efsun.title = 'Minik hanımefendi';
-CHAR_ORDER.splice(0, CHAR_ORDER.length, 'gamze', 'banu', 'efsun', 'miray', 'merve');
+CHAR_ORDER.splice(0, CHAR_ORDER.length, 'gamze', 'efsun', 'merve', 'banu', 'miray');
 const isBebek = id => !!CHARS[id].bebek;
 /* Eski (yetişkin) Efsun kombinlerinde bb yoktur; albümde olduğu gibi çizilir. */
 const bebekLook = (id, L) => isBebek(id) && L && L.bb;
