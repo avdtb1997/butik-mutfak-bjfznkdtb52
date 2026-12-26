@@ -17,9 +17,9 @@ function renderDress() {
   drawStage(); drawPanel();
 }
 act.dutema = () => toast(theme().d);
-act.topick = () => { const d = DU && DU.dug; if (DU) { G.char = DU.eski; if (d) G.bg = DU.bg; DU = null; } go(d ? 'kitchen' : 'pick'); };
+act.topick = () => { if (DU) { G.char = DU.eski; DU = null; } go('pick'); };
 function drawStage() {
-  const t = theme(), du = DU ? (DU.ad || G.ikili.ad)[DU.i] : '';
+  const t = theme(), du = DU ? G.ikili.ad[DU.i] : '';
   paint('.stage', stageSVG(G.char, cur(), G.bg, 1, tab === 'yuz' ? (isBebek(G.char) ? '30 190 260 250' : yakin === 'el' ? '40 258 186 130' : '84 20 152 190') : '') + `<div class="tools">${icon('undo', 'undo', 'Geri al')}${icon('dice', 'rnd', 'Şaşırt beni')}${icon('clean', 'clean', 'Hepsini çıkar')}</div><div class="tools r">${icon('img', 'bg', 'Arka planı değiştir')}${icon('save', 'snap', 'Albüme kaydet')}${icon('grid', 'album', 'Albümü aç')}${DU ? '' : icon('ev', 'oda', 'Odasını döşe')}</div>
   <button class="theme" data-a="${DU ? 'dutema' : 'themes'}"><b>${DU ? esc(du) : G.pod + '. gün'}: ${t.n}</b>${t.d}</button><button class="btn go" data-a="${DU ? 'dubitti' : 'show'}">${DU ? 'Bitirdim!' : 'Podyuma çık'}</button>`);
 }

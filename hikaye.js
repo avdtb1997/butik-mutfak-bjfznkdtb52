@@ -20,31 +20,21 @@ const HIKAYE = {
   ], son: [
     { w: 'dogan', t: '“Kanka kupayı kazandım ama en güzeli ne biliyor musun? Dışarıda ayaklarım varmış!” Doğan artık haftada iki gün parkta, siparişi de yürüyerek alıyor. Arada asansör kullanıyor ama ona da spor diyor.' },
     { w: 'dogan', t: '“Kanka kaybettim ama o 9 yaşındaki çocuk bana saklambaç öğretti. Üç saattir saklanıyorum, kimse aramıyor.” Sonunda yemek kokusuna kendi çıktı.' }
-  ] },
-  cigdem: { n: 'Pamuk ile Coni', b: [
-    { b: 'Yanlış kapı', t: 'Geçen paketimi üst kata, Amerikalı Halil’e bırakmışsınız! Onun kedisi Coni bir güzel yemiş. Üstüne patisiyle not basmış. Benim kedim Pamuk o notu bırakmıyor!', q: ['Pamuk’a nazik bir pati notu ekle', 'Paketi yine üst kata bırak', 'Notu megafonla oku'], ok: 'Pamuk notu üç kere kokladı, sonra üstünde uyudu.', no: 'Paket yine yanlış gitti. Ama bu sefer tabak yalanmış, içinde bir tüyle geri geldi.' },
-    { b: 'Balık kılçığı', t: 'Pamuk en sevdiği balığı Coni’ye yollamak istiyor. Yarısını yemiş ama niyet önemli. Paketin yanına koyar mısınız?', q: ['Balığa kurdele tak, “Pamuk’tan” de', '“Hiç kimseden” de', 'Balığı yolda ye'], ok: 'Coni balığı yemedi, yastığının altına sakladı. Halil iki gündür kokuyu arıyor.', no: 'Coni kapıda on dakika “kimden?” diye düşündü. Sonunda bıyığını taradı.' },
-    { b: 'Sepet kazası', t: 'Ben sepeti sarkıttım, içine Pamuk atlamış! Üst kattan da Coni atlamış. İpler dolandı, ikisi havada! Kurye acele etmesin.', q: ['İpi yavaş yavaş aç, pisi pisi de', 'İpe bir düğüm daha at', 'Sepete sen de bin'], ok: 'İki balkon arasında yarım saat mırlandılar. Konu: tavuk ve hayat.', no: 'Sepetler birbirine takılı kaldı. İkisi de hâlinden memnundu.' },
-    { b: 'İki kişilik mama', t: 'Bu akşam iki kedilik olsun. Pamuk’un misafiri var. Kim olduğunu sormayın! Coni. Sormayın dedim ama.', q: ['Masaya mum ışıklı lamba ekle, hiçbir şey sorma', '“Kim o, kim o?” diye miyavla', 'Üç kişilik yap, kurye de otursun'], ok: 'Aynı spagettiyi iki uçtan yediler. Ortada burun buruna geldiler, ikisi de hapşırdı.', no: 'Kurye de sofraya oturdu, bütün akşam dizinde iki kedi uyudu.' },
-    { b: 'Büyük soru', t: 'Coni bugün kapıya bir yumak bırakmış, ucunda minik çıngıraklı bir tasma! Pamuk görmemiş gibi yapıyor. Şunu kalpli kutuya koyar mısınız?', q: ['Tasmayı kalpli kutuya koy', 'Tasmayı çorbaya at', 'Tasmayı kendin tak'], ok: 'Pamuk kutuyu açtı, içine oturdu. Kedi dilinde bu “evet” demek.', no: 'Pamuk önce kutuyu yemeye kalktı, sonra içine oturdu. Kedi dilinde bu “evet” demek.' }
-  ], son: [
-    { w: 'cigdem', t: '“Kedilerimiz evleniyor! Düğün yemeği sizden. Bütün mahalle davetli, Mücahit davul çalacak. Bir de gelin alayını güzelce giydirin!”', dugun: 1 },
-    { w: 'halil', t: '“Oh my God, Coni evleniyor! Yemekler sizden, yumaklar benden. Bu sefer yemekleri doğru kapıya getirin, please!”', dugun: 1 }
   ] }
 };
 G.hik = G.hik || {}; // kişi: { i: sıradaki bölüm, y: yanlış sayısı, s: 1 (final görüldü) }
-for (const [eski, yeni] of [['sude', 'huseyin'], ['berke', 'dogan'], ['necla', 'cigdem']]) if (G.hik[eski]) { G.hik[yeni] = G.hik[yeni] || G.hik[eski]; delete G.hik[eski]; } // eski kayıtlardaki kişi adları
+for (const [eski, yeni] of [['sude', 'huseyin'], ['berke', 'dogan']]) if (G.hik[eski]) { G.hik[yeni] = G.hik[yeni] || G.hik[eski]; delete G.hik[eski]; } // eski kayıtlardaki kişi adları
 const hikD = w => G.hik[w] || (G.hik[w] = { i: 0, y: 0 });
 const hikVar = w => HIKAYE[w] && hikD(w).i < HIKAYE[w].b.length;
 /* Gün başında o günün hikâye müşterileri seçilir */
-const hikGun = () => { const a = shuf(Object.keys(HIKAYE).filter(hikVar)); return (a.includes('cigdem') ? ['cigdem', ...a.filter(w => w !== 'cigdem')] : a).slice(0, 2); }; // Çiğdem her gün arar, düğün gecikmesin
+const hikGun = () => shuf(Object.keys(HIKAYE).filter(hikVar)).slice(0, 2);
 function hikTeslim(o, oops) { // paket verilince bölüm kapanır, dönüşte pencere açılır
   const w = o.hik, d = hikD(w), H = HIKAYE[w], b = H.b[d.i], no = d.i + 1; d.i++; if (oops) d.y++; save();
   K.calls.push({ hik: w, t: .4, h: `${H.n}: ${no}. bölüm`, b: b.b, m: oops ? b.no : b.ok, son: d.i >= H.b.length });
 }
 function hikAc(c) { // openCall buraya yönlendirir
   const w = c.hik, H = HIKAYE[w], d = hikD(w); snd('ok');
-  if (c.final) { const s = H.son[d.y > 1 ? 1 : 0]; d.s = 1; addCoins(500); K.money += 500; snd('alkis'); if (s.dugun && !G.dugun) G.dugun = { a: 1 }; save(); if (typeof rozetBak === 'function') rozetBak(); return openDlg(`<h2>Final: ${H.n}</h2><div class="bub big2">${headSVG(s.w)}<p><b>${nm(s.w)}</b>${s.t}</p></div><p><b>Hikâyeyi bitirme ödülü +500 TL</b></p>${s.dugun ? '<p>Mutfak ekranında yeni bir düğme var: <b>Büyük düğün</b>.</p>' : ''}<button class="btn" data-a="kcont">Mutfağa dön</button>`, 1); }
+  if (c.final) { const s = H.son[d.y > 1 ? 1 : 0]; d.s = 1; addCoins(500); K.money += 500; snd('alkis'); save(); if (typeof rozetBak === 'function') rozetBak(); return openDlg(`<h2>Final: ${H.n}</h2><div class="bub big2">${headSVG(s.w)}<p><b>${nm(s.w)}</b>${s.t}</p></div><p><b>Hikâyeyi bitirme ödülü +500 TL</b></p><button class="btn" data-a="kcont">Mutfağa dön</button>`, 1); }
   openDlg(`<h2>${c.b}</h2><p class="bolum">${c.h}</p><div class="bub big2">${headSVG(w)}<p>${c.m}</p></div><div class="nokta">${H.b.map((_, i) => `<i class="${i < d.i ? 'on' : ''}"></i>`).join('')}</div><button class="btn" data-a="kcont">${c.son ? 'Sonra ne oldu?' : 'Devamı yakında…'}</button>`, 1);
   if (c.son) K.calls.unshift({ hik: w, final: 1, t: 0 });
 }

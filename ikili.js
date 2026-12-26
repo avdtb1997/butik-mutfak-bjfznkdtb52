@@ -12,7 +12,7 @@ function duSira() {
 }
 act.dugiydir = () => { const i = DU.i; G.char = G.ikili.kiz[i]; DU.L[i] = defaultLook(G.char); DU.t = temaAd(G.char, DU.tema); undo = []; tab = 'sac'; G.bg = DU.t.bg; go('dress'); };
 act.dubitti = () => {
-  const i = DU.i; DU.r[i] = judge(DU.L[i], DU.t); snd('ok'); if (DU.dug) return dugGiyBitti();
+  const i = DU.i; DU.r[i] = judge(DU.L[i], DU.t); snd('ok');
   if (!i) { DU.i = 1; return duSira(); }
   duSonuc();
 };

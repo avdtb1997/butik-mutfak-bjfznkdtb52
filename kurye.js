@@ -1,6 +1,5 @@
 /* Kurye yolda: üç şeritli yol, yukarıdan aşağı akar. Parmakla sağa sola kaydır, dokun ya da ok tuşlarını kullan.
    Paket hiç kaybolmaz: çarpınca sallanır ve bahşiş azalır. */
-const dugunKart = () => typeof dugKart === 'function' ? dugKart() : '';
 const motorArt = () => E(0, 62, 26, 9, '#2a1030', 'opacity=".22"') +
   `<rect x="-6" y="28" width="12" height="38" rx="6" fill="#2d2a3a"/><rect x="-6" y="-56" width="12" height="32" rx="6" fill="#2d2a3a"/>` + P('M-15 -34Q0 -46 15 -34L18 12H-18Z', '#d42a63') + P('M4 -40Q12 -38 15 -34L18 12H8Z', '#a81f4c') +
   S('M-30 -30Q-14 -40 0 -36Q14 -40 30 -30', '#3a2a2e', 5) + S('M-30 -30L-36 -27M30 -30L36 -27', '#2d2a3a', 8) + C(0, -40, 6, '#fff3b0') +

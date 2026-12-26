@@ -9,6 +9,8 @@ const ilkKit = !G.kitOwn; G.kitOwn = G.kitOwn || {}; G.kit = { bicak: 0, tezgah:
 if (ilkKit && G.ups.includes('bicak')) { G.kitOwn.bicak = [3]; G.kit.bicak = 3; }
 // Efsun artık bebek; büyük hâlinin kombini kayıtta durur
 if (G.looks.efsun && !G.looks.efsun.bb) { G.efsunEski = G.looks.efsun; G.looks.efsun = { ...bebekDefault('efsun'), hc: G.efsunEski.hc, eye: G.efsunEski.eye }; }
+// kaldırılan bölümün izleri: eski kayıt sorunsuz açılsın, para ve eşyalar kalsın
+if (G.bg === 'dugun') G.bg = 'butik'; G.album.forEach(a => { if (a.bg === 'dugun') a.bg = 'butik'; }); delete G.dugun; if (G.roz) delete G.roz.dugun;
 const TL = n => n.toLocaleString('tr-TR') + ' TL';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) { /* gizli sekme olabilir */ } };
 let view = 'home';

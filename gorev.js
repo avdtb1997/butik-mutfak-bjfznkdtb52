@@ -6,7 +6,7 @@ const GOREV = {
   podyum: ['3 kere podyuma çık', 3, 250, 'g'], podpuan: ['Podyumda 60 puanı geç', 1, 300, 'g'], album: ['Beğendiğin bir kombini albüme kaydet', 1, 150, 'g'], bebek: ['Efsun bebeği podyuma çıkar', 1, 200, 'g'], ikili: ['Anne-kız podyumu oynayın', 1, 300, 'g'], makyaj: ['Makyaj masasında birine makyaj yap', 1, 150, 'g'], dik: ['Kendi elbiseni tasarla', 1, 250, 'g']
 };
 const madalya = (ic, c = '#ffd23f', yok) => `<svg viewBox="0 0 64 64" aria-hidden="true">${P('M20 4H30L36 26H26ZM44 4H34L28 26H38Z', yok ? '#d9ccd2' : '#d42a63')}${C(32, 40, 21, yok ? '#c9bcc4' : dark(c, .25))}${C(32, 39, 19, yok ? '#ece4e8' : c)}<g transform="translate(17.500 24.500) scale(.453)" ${yok ? 'opacity=".28" style="filter:grayscale(1)"' : ''}>${ic}</g></svg>`;
-const s_ = k => G.say[k] || 0, rzD = k => () => DISH_ART[k], hikS = () => Object.values(G.hik || {}).filter(d => d.s).length;
+const s_ = k => G.say[k] || 0, rzD = k => () => DISH_ART[k], hikS = () => Object.keys(HIKAYE).filter(k => (G.hik[k] || {}).s).length;
 /* ad, nasıl kazanılır, resim, [şu an, hedef] */
 const ROZET = {
   ilk: ['İlk paket', 'Bir sipariş teslim et', rzD('menemen'), () => [Math.max(s_('siparis'), G.day > 1 ? 1 : 0), 1]],
@@ -19,8 +19,7 @@ const ROZET = {
   ozel: ['Dört mevsim bayram', 'İftar, bayram, yılbaşı ve doğum gününü yaşa', rzD('baklava'), () => [['iftar', 'bayram', 'yilbasi', 'dogum'].filter(k => (G.ozSay || {})[k]).length, 4], '#8ec7ea'],
   pasta: ['Pasta sanatçısı', '5 pasta süsle', rzD('pasta'), () => [G.pasSay || 0, 5]],
   kurye: ['Sarsılmaz kurye', 'Bir paketi hiç çarpmadan götür', () => `<g transform="translate(32 30) scale(.46)">${motorArt()}</g>`, () => [G.kurTam || 0, 1]],
-  hikaye: ['Mahalle masalcısı', 'Üç müdavim hikâyesini de bitir', () => P('M8 14Q20 8 32 16Q44 8 56 14V52Q44 46 32 54Q20 46 8 52Z', '#fff') + S('M32 16V54M14 24Q22 20 27 24M37 24Q44 20 50 24M14 34Q22 30 27 34M37 34Q44 30 50 34', '#a84a78', 3), () => [hikS(), 3]],
-  dugun: ['Düğün mimarı', 'Büyük düğünü yap', () => C(24, 36, 14, 'none', 'stroke="#d99a1e" stroke-width="6"') + C(40, 36, 14, 'none', 'stroke="#f0b83a" stroke-width="6"') + P('M40 12L46 18L40 25L34 18Z', '#8fd8f5'), () => [G.dugun && G.dugun.s ? 1 : 0, 1], '#ff9ab8'],
+  hikaye: ['Mahalle masalcısı', 'İki müdavim hikâyesini de bitir', () => P('M8 14Q20 8 32 16Q44 8 56 14V52Q44 46 32 54Q20 46 8 52Z', '#fff') + S('M32 16V54M14 24Q22 20 27 24M37 24Q44 20 50 24M14 34Q22 30 27 34M37 34Q44 30 50 34', '#a84a78', 3), () => [hikS(), 2]],
   podyum: ['Podyum yıldızı', '10 kere podyuma çık', () => star(32, 32, 26, '#d42a63'), () => [Math.max(s_('podyum'), Object.keys(G.best).length), 10]],
   tam: ['Jüri ayakta', 'Bir temada 100 puan al', () => star(32, 32, 26, '#8a5ad0') + star(32, 32, 13, '#fff'), () => [Object.values(G.best).some(v => v >= 100) ? 1 : 0, 1], '#8ec7ea'],
   tema8: ['Her güne bir stil', '8 farklı temada podyuma çık', () => P('M20 10L8 20L14 30L19 27V54H45V27L50 30L56 20L44 10Q32 20 20 10Z', '#2f9e8f'), () => [Object.keys(G.best).length, 8]],
