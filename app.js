@@ -98,7 +98,7 @@ act.char = id => { G.char = id; undo = []; save(); snd('ok'); go('dress'); };
 function boot(d) {
   if (d && ['home', 'pick', 'dress', 'kitchen'].includes(d.view)) { view = d.view; if (d.K && !(d.K.orders || []).concat(d.K.calls || []).some(o => o.who && !TIPLER[o.who] && !CHARS[o.who])) { K = d.K; K.pause = false; K.calls = K.calls || []; } }
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view, K }));
-  go(view); hashKayit();
+  go(view); hashKayit(); if (typeof adSor === 'function') adSor();
   setInterval(tick, 100);
   document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); });
 }
