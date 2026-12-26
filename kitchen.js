@@ -218,7 +218,7 @@ act.call = v => {
   else if (v === 'iade') { d = -c.pay; h = c.real ? 'Dürüst davrandın' : 'Kandırıldın!'; t = c.real ? 'Müşteri haklıydı. Çok memnun kaldı, 5 yıldız verdi.' : rand(KANDIRDI); if (c.real) K.st[c.si] = 5; }
   else { d = c.real ? 0 : 80; h = c.real ? 'Eyvah, müşteri haklıymış' : 'Yalanı yakaladın!'; t = c.real ? 'Fişe tekrar baktın, paket gerçekten yanlış gitmiş. Müşteri 1 yıldız verdi.' : rand(YAKALANDI); if (c.real) K.st[c.si] = 1; else gorevIs('yalan'); }
   const yz = v === 'kurabiye' ? 'normal' : v === 'iade' ? (c.real ? 'gulen' : 'saskin') : c.real ? 'saskin' : 'goz'; gamzeYuz(yz, 5);
-  K.calls.shift(); d = Math.max(d, -G.coins); K.money += d; addCoins(d); snd(d > 0 ? 'win' : v === 'yok' || (v === 'iade' && !c.real) ? 'bad' : 'ok');
+  K.calls.shift(); d = Math.max(d, -G.coins); K.money += d; addCoins(d, d < 0); snd(d > 0 ? 'win' : v === 'yok' || (v === 'iade' && !c.real) ? 'bad' : 'ok');
   openDlg(`<div class="gzb">${gzYuz(yz)}<h2>${h}</h2></div><div class="bub big2">${headSVG(c.who)}<p><b>${nm(c.who)}</b>${t}</p></div>${d ? `<p><b>${d > 0 ? '+' : ''}${TL(d)}</b></p>` : ''}<button class="btn" data-a="kcont">Mutfağa dön</button>`, 1);
 };
 act.bedava = v => {

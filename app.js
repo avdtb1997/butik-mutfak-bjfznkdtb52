@@ -68,7 +68,8 @@ function snd(kind, what) {
     for (const [f, d] of seq) for (const [m, v] of [[1, .13], [2, .03], [3.01, .012]]) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f * m; const at = t + seq.findIndex(q => q[0] === f) * d; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + .008); g.gain.exponentialRampToValueAtTime(.0005, at + d + .22); o.connect(g).connect(OUT); o.start(at); o.stop(at + d + .24); }
   } catch (e) { /* ses yoksa sessiz */ }
 }
-function addCoins(n) { G.coins += n; save(); document.querySelectorAll('.cn').forEach(e => e.textContent = TL(G.coins)); }
+function addCoins(n, iade) { G.coins += n; if (G.kaz != null && (n > 0 || iade)) G.kaz = Math.max(0, G.kaz + n); // kaz: toplam kazanç, alışverişle düşmez, müşteriye iadeyle düşer
+  save(); document.querySelectorAll('.cn').forEach(e => e.textContent = TL(G.coins)); }
 function openDlg(html, lock) { dlg.innerHTML = `<div class="dl">${html}</div>`; dlg.dataset.lock = lock ? 1 : ''; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
 const closeDlg = () => dlg.open && dlg.close();
 dlg.addEventListener('cancel', e => { if (dlg.dataset.lock) e.preventDefault(); });
@@ -79,10 +80,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 const lookOf = id => G.looks[id] || (G.looks[id] = defaultLook(id));
 const gownLook = id => { const L = defaultLook(id); if (isBebek(id)) { L.w = { tulum: { id: 'bb_prenses' }, bbas: { id: 'bb_minitac' } }; return L; } L.w = { elbise: { id: 'imza_' + id }, taki: { id: 'inci' } }; L.w.bas = { id: 'tac' }; return L; };
 
-function go(v) { view = v; hush(); if (v === 'kitchen' && G.sound) { try { audio(); } catch (e) { /* ilk dokunuşta denenir */ } } closeDlg(); ({ home, pick, dress: renderDress, kitchen: renderKitchen })[v](); muzik({ dress: 'giydirme', pick: 'giydirme', kitchen: 'mutfak' }[v] || null); }
+function go(v) { view = v; hush(); if (v === 'kitchen' && G.sound) { try { audio(); } catch (e) { /* ilk dokunuşta denenir */ } } closeDlg(); ({ home, pick, dress: renderDress, kitchen: renderKitchen })[v](); muzik({ dress: 'giydirme', pick: 'giydirme', kitchen: 'mutfak' }[v] || null); if (v === 'home') siraTaze(); }
 act.go = go;
 function home() {
-  app.innerHTML = `<div class="home"><header><h1>Butik ve mutfak</h1><span style="display:flex;gap:10px;align-items:center">${coins()}${gorBtn()}${sndBtn()}</span></header><div class="duo">
+  app.innerHTML = `<div class="home"><header><h1>Butik ve mutfak</h1><span style="display:flex;gap:10px;align-items:center">${coins()}${gorBtn()}${sndBtn()}</span></header>${siraSerit()}<div class="duo">
   <button class="gate" data-a="go" data-v="pick"><svg viewBox="-90 14 500 760" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${BGS.butik[1]()}<g transform="translate(-110 4)">${dollInner('gamze', gownLook('gamze'))}</g><g transform="translate(110 4)">${dollInner('efsun', gownLook('efsun'))}</g></svg><div><span><span class="d">Kız giydirme</span><small>Karakterini seç, giydir, podyuma çıkar</small></span><span class="btn w">Oyna</span></div></button>
   <button class="gate k" data-a="go" data-v="kitchen"><svg viewBox="110 0 360 420" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${kitchenScene(G.ups, G.kit, 'acilis')}<g transform="translate(330 236) scale(1.25)">${DISH_ART.pizza}</g><g transform="translate(118 236) scale(1.25)">${DISH_ART.pasta}</g></svg><div><span><span class="d">Gamze’nin mutfağı</span><small>Siparişi al, pişir, paketle, kuryeye ver</small></span><span class="btn y">Oyna</span></div></button></div></div>`;
 }

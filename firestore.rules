@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Para sıralaması: herkes okur, herkes yalnız kendi satırını yazar
+    match /sira/{uid} {
+      function ben() { return request.auth != null && request.auth.uid == uid; }
+      function gecerli() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['ad', 'para', 't']) && d.keys().hasAll(['ad', 'para', 't'])
+          && d.ad is string && d.ad.size() >= 1 && d.ad.size() <= 14 && !d.ad.matches('.*[<>"&].*')
+          && d.para is int && d.para >= 0 && d.para <= 100000000
+          && d.t == request.time;
+      }
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if ben() && gecerli();
+      allow update: if ben() && gecerli() && request.time > resource.data.t + duration.value(3, 's');
+      allow delete: if ben();
+    }
+  }
+}
